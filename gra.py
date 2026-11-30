@@ -16,5 +16,26 @@ def wybierz_ustawienia():
     return dlugosc, proby
 
 # Część 2: losuj_sekwencje, wczytaj_probe, sprawdz i pokaz_wynik
+def losuj_sekwencje(n):
+    return [random.randint(0, 9) for _ in range(n)]
 
+
+def wczytaj_probe(n):
+    while True:
+        tekst = input(f"Podaj {n} cyfr (0-9), np. 1234: ").strip().replace(" ", "")
+        if len(tekst) == n and tekst.isdigit():
+            return [int(c) for c in tekst]
+        print(f"Błąd: wpisz dokładnie {n} cyfr.")
+
+
+def sprawdz(sekwencja, proba):
+    # True = cyfra na właściwym miejscu
+    return [s == p for s, p in zip(sekwencja, proba)]
+
+
+def pokaz_wynik(proba, trafienia):
+    cyfry = " ".join(str(c) for c in proba)
+    znaczniki = " ".join("^" if t else "x" for t in trafienia)
+    print(f"  Twoja próba: {cyfry}")
+    print(f"  Wynik:       {znaczniki}")
 # Część 3: main
