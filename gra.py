@@ -39,3 +39,24 @@ def pokaz_wynik(proba, trafienia):
     print(f"  Twoja próba: {cyfry}")
     print(f"  Wynik:       {znaczniki}")
 # Część 3: main
+def main():
+    DLUGOSC, PROBY = wybierz_ustawienia()
+    sekwencja = losuj_sekwencje(DLUGOSC)
+    print(f"Odgadnij sekwencję {DLUGOSC} cyfr (0-9). Masz {PROBY} prób.")
+    print("^ = dobra cyfra na dobrym miejscu, x = zła\n")
+
+    for numer in range(1, PROBY + 1):
+        print(f"Próba {numer}/{PROBY}")
+        proba = wczytaj_probe(DLUGOSC)
+        trafienia = sprawdz(sekwencja, proba)
+        pokaz_wynik(proba, trafienia)
+
+        if all(trafienia):
+            print(f"\nBrawo! Odgadłeś sekwencję w {numer}. próbie!")
+            return
+        print()
+
+    print("Koniec prób! Prawidłowa sekwencja to:", " ".join(map(str, sekwencja)))
+
+
+main()
